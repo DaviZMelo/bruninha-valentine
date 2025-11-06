@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,13 +8,30 @@
   </head>
   <body>
     <h1 title="choose a date">quando vc pode sair...</h1>
-    <form class="form-group">
+    <form class="form-group" id="dateForm">
       <div>
-        <input type="date" />
-        <button class="button" type="submit" formaction="food.html">
+        <label for="dateInput">Escolha uma data:</label>
+        <input type="date" id="dateInput" name="date" required />
+        <button class="button" type="submit">
           go ahead shawty
         </button>
       </div>
     </form>
+
+    <script>
+      document.getElementById('dateForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const dateInput = document.getElementById('dateInput');
+
+        if (dateInput.value) {
+          // Store the selected date in localStorage
+          localStorage.setItem('selectedDate', dateInput.value);
+          // Navigate to food.html
+          window.location.href = 'food.html';
+        } else {
+          alert('Por favor, escolha uma data!');
+        }
+      });
+    </script>
   </body>
 </html>

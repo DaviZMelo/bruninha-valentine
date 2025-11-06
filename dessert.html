@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,8 +46,22 @@
         >
       </div>
     </div>
-    <button class="button" onclick="location.href='activities.html'">
+    <button class="button" id="dessertButton">
       i agr o que a gnt vai fazer...
     </button>
+
+    <script>
+      document.getElementById('dessertButton').addEventListener('click', function() {
+        // Get all checked dessert items
+        const checkedDesserts = Array.from(document.querySelectorAll('input[name="dessert"]:checked'))
+          .map(cb => cb.value);
+
+        // Store in localStorage
+        localStorage.setItem('selectedDesserts', JSON.stringify(checkedDesserts));
+
+        // Navigate to activities page
+        window.location.href = 'activities.html';
+      });
+    </script>
   </body>
 </html>

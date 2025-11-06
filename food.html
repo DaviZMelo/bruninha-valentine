@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,8 +56,22 @@
         <label><input type="checkbox" name="food" value="sushi" /> sushi</label>
       </div>
     </div>
-    <button class="button" onclick="location.href='dessert.html'">
+    <button class="button" id="foodButton">
       ja começamos os trabalhos, agora vamos ver os docinhos
     </button>
+
+    <script>
+      document.getElementById('foodButton').addEventListener('click', function() {
+        // Get all checked food items
+        const checkedFoods = Array.from(document.querySelectorAll('input[name="food"]:checked'))
+          .map(cb => cb.value);
+
+        // Store in localStorage
+        localStorage.setItem('selectedFoods', JSON.stringify(checkedFoods));
+
+        // Navigate to dessert page
+        window.location.href = 'dessert.html';
+      });
+    </script>
   </body>
 </html>

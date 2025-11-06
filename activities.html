@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -70,8 +70,22 @@
         >
       </div>
     </div>
-    <button class="button" onclick="location.href='lastpage.html'">
+    <button class="button" id="activitiesButton">
       pronto
     </button>
+
+    <script>
+      document.getElementById('activitiesButton').addEventListener('click', function() {
+        // Get all checked activity items
+        const checkedActivities = Array.from(document.querySelectorAll('input[name="activities"]:checked'))
+          .map(cb => cb.value);
+
+        // Store in localStorage
+        localStorage.setItem('selectedActivities', JSON.stringify(checkedActivities));
+
+        // Navigate to last page
+        window.location.href = 'lastpage.html';
+      });
+    </script>
   </body>
 </html>
